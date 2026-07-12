@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SamaCotis - Journal d'Audit & Transparence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Public+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Public+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "secondary-container": "#a1e7ff",
+                        "outline": "#867366",
+                        "surface": "#faf9f5",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#b2ebff",
+                        "on-primary-container": "#663500",
+                        "surface-tint": "#904d00",
+                        "surface-dim": "#dbdad6",
+                        "inverse-surface": "#2f312e",
+                        "tertiary-fixed": "#ffdf96",
+                        "tertiary": "#765a05",
+                        "on-background": "#1b1c1a",
+                        "outline-variant": "#d9c2b3",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "inverse-on-surface": "#f2f1ed",
+                        "background": "#faf9f5",
+                        "on-tertiary-fixed": "#251a00",
+                        "primary-container": "#f2994a",
+                        "surface-variant": "#e3e2df",
+                        "surface-container-high": "#e9e8e4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#533f00",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#18697e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efeeea",
+                        "on-secondary-fixed": "#001f27",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "surface-bright": "#faf9f5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdcc3",
+                        "primary-fixed-dim": "#ffb77d",
+                        "primary": "#904d00",
+                        "surface-container-low": "#f4f4f0",
+                        "surface-container-highest": "#e3e2df",
+                        "on-surface": "#1b1c1a",
+                        "tertiary-container": "#cdaa53",
+                        "secondary-fixed-dim": "#8bd1e8",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "on-surface-variant": "#544438",
+                        "on-primary-fixed": "#2f1500",
+                        "secondary": "#13677b",
+                        "inverse-primary": "#ffb77d",
+                        "success": "#2e7d32",
+                        "success-container": "#c8e6c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "20px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "gutter": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "display": ["Montserrat"],
+                        "label-md": ["Public Sans"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Public Sans"],
+                        "headline-lg": ["Montserrat"],
+                        "label-sm": ["Public Sans"],
+                        "body-md": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #faf9f5;
+            font-family: 'Public Sans', sans-serif;
+            color: #1b1c1a;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pattern-bg {
+            background-image: radial-gradient(#d9c2b3 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+            opacity: 0.2;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(144, 77, 0, 0.1);
+        }
+        .audit-table-row:hover {
+            background-color: rgba(144, 77, 0, 0.03);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-lg w-64 bg-surface-container-low border-r border-outline-variant/10 z-50">
+<div class="px-lg">
+<a href="coach-dashboard.html" class="block mb-xl">
+<h1 class="font-display text-headline-md font-bold text-primary">SamaCotis</h1>
+</a>
+<div class="flex items-center gap-md mb-xl p-md bg-surface-container-lowest rounded-xl">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-bold">C</div>
+<div>
+<p class="font-label-md text-on-surface">Supervision</p>
+<p class="text-xs text-on-surface-variant">Espace Coach</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 transition-colors duration-200" href="coach-dashboard.html">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Tableau de bord global</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+
+<a class="flex items-center gap-md p-md text-error hover:bg-error-container/10 rounded-lg transition-colors" href="connexion.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</aside>
+
+<main class="flex-1 md:ml-64 pb-24 md:pb-lg">
+
+<header class="fixed top-0 left-0 md:left-64 right-0 z-40 bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base">
+<div class="md:hidden">
+<h1 class="font-display text-headline-md font-bold text-primary">SamaCotis</h1>
+</div>
+<div class="hidden md:block">
+<h2 class="font-headline-md text-headline-md text-primary">Journal d'Audit</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-variant/10 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md active:scale-95 transition-all shadow-[0_2px_0_0_#6e3900]">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span>Exporter en PDF</span>
+</button>
+</div>
+</header>
+<div class="mt-20 px-margin-mobile md:px-margin-desktop space-y-lg">
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg pt-lg">
+<div class="md:col-span-1 glass-card p-lg rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-headline-md mb-base">verified_user</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Intégrité des données</h3>
+</div>
+<div class="mt-lg">
+<p class="font-headline-lg text-headline-lg text-success">100%</p>
+<p class="text-xs text-on-surface-variant">Aucune anomalie détectée</p>
+</div>
+</div>
+<div class="md:col-span-1 glass-card p-lg rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-headline-md mb-base">account_balance_wallet</span>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Audité</h3>
+</div>
+<div class="mt-lg">
+<p class="font-headline-lg text-headline-lg text-on-surface">1,245,500 FCFA</p>
+<p class="text-xs text-on-surface-variant">Période : Septembre 2023</p>
+</div>
+</div>
+<div class="md:col-span-2 relative overflow-hidden glass-card p-lg rounded-xl flex items-center justify-between">
+<div class="z-10">
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Transparence Totale</h3>
+<p class="body-md text-on-surface-variant max-w-xs">Chaque mouvement est tracé, horodaté et associé à un gestionnaire responsable.</p>
+</div>
+<div class="hidden lg:block absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]">policy</span>
+</div>
+<div class="z-10 flex gap-md">
+<div class="flex flex-col items-center">
+<span class="text-headline-md font-bold text-secondary">342</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Entrées</span>
+</div>
+<div class="w-px h-12 bg-outline-variant/30"></div>
+<div class="flex flex-col items-center">
+<span class="text-headline-md font-bold text-primary">12</span>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Ajustements</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant/10 flex flex-wrap items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">format_list_bulleted</span>
+<h3 class="font-headline-md text-headline-md">Registre détaillé</h3>
+</div>
+<div class="flex items-center gap-sm bg-surface-container rounded-full px-md py-xs border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface-variant text-md">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48 md:w-64" placeholder="Rechercher un apprenant..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-variant/20">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Date & Heure</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Apprenant</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Type</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Montant</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Saisi par</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+
+<tr class="audit-table-row transition-colors">
+<td class="px-lg py-md">
+<p class="text-body-md font-semibold text-on-surface">12 Sept, 14:30</p>
+<p class="text-xs text-on-surface-variant">Ref: #TXN-9921</p>
+</td>
+<td class="px-lg py-md flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young West African male student in a modern classroom setting, looking focused and professional. Natural light from a window illuminates the scene, consistent with a clean, light-mode financial interface aesthetic. High quality digital photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3hYk7N6eHPYLC7EqJ-7mU9k8Jk4kgbpOSZoqy9IRYIalhYZiVFQaGObrun92po4S8Oy3Myc8UH25omMXKHhZab7-4VMALYcf3Z4vnGOI31kGM0rJrAM9bpG1t_kR-MxsXMXMF4wVOyKCTCmaatGbtQDADSOgER-Ay3J0InY60e_szgfAsCVaCJtTvPelW8mqNPXFTvU3XXPyo9PxE54IGZgMIdRFi8Jv-8bkHJiJ8KAyqmZ5V-72r9CLOSopP4HC53gABd8CKY-o"/>
+</div>
+<p class="text-body-md text-on-surface">Moussa Fall</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-secondary-container/30 text-secondary text-[11px] font-bold uppercase">Cotisation Mensuelle</span>
+</td>
+<td class="px-lg py-md font-bold text-on-surface">
+                                    5,000 FCFA
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person_edit</span>
+<span class="text-body-md text-on-surface-variant">Gérant: S. Kane</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-xs text-success font-bold text-xs uppercase">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Vérifié
+                                    </div>
+</td>
+</tr>
+
+<tr class="audit-table-row transition-colors">
+<td class="px-lg py-md">
+<p class="text-body-md font-semibold text-on-surface">12 Sept, 11:15</p>
+<p class="text-xs text-on-surface-variant">Ref: #TXN-9920</p>
+</td>
+<td class="px-lg py-md flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A portrait of a professional young West African woman, smiling confidently. She is wearing a modern outfit with subtle traditional patterns. The lighting is soft and bright, creating an atmosphere of trust and communal prosperity, perfect for a fintech audit screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ8XhHw-UR3CY-is1u4B9iqM9k4dy0D-WJStwZmC6vU1bVh0Gb3JkTBMu6M1iv69s--vmSwxTRvcc6Ft-OYf6krnGkkU7rWaQa9NSZ0TPG7EJgiSHds0W2Usnn8iIyyLtCtGzvB7jLMS9nMDHcdFmUXf0XQj5llyZjVLG9ZtP3gN9m3zrIRq9TwkpDFPgt1xaan45_HQ3wkxGqbFBxeyTjVWz7xtpJ5yiIxETO-bS79etGdo2I7qaABQQav8mUfA9jo6cjEJA9UrQ"/>
+</div>
+<p class="text-body-md text-on-surface">Fatou Ndiaye</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-tertiary-container/20 text-tertiary text-[11px] font-bold uppercase">Ajustement</span>
+</td>
+<td class="px-lg py-md font-bold text-on-surface">
+                                    -2,500 FCFA
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person_edit</span>
+<span class="text-body-md text-on-surface-variant">Gérant: S. Kane</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-xs text-success font-bold text-xs uppercase">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Vérifié
+                                    </div>
+</td>
+</tr>
+
+<tr class="audit-table-row transition-colors">
+<td class="px-lg py-md">
+<p class="text-body-md font-semibold text-on-surface">11 Sept, 16:45</p>
+<p class="text-xs text-on-surface-variant">Ref: #TXN-9919</p>
+</td>
+<td class="px-lg py-md flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a male student from Senegal, expressive and genuine. The photo is taken in high definition with a shallow depth of field, emphasizing the professional and reliable nature of the user interface. Clean background and warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnXKHX4Vn0K6Hztgu29KZBYuREuXXakZvg-QG18OTlhHhZ_0xIjUIJd30z1C1MvcCJcml647jIZU6TOXa-JJpX0A5yH1TyMaaWnhxP_ISioCNAnhceH8O8SQRg0zquz4SOWpbAiYZF3qeybdprD3d5TVRbBM2JLItCihI2sKdhIpaeLVtJhr5QBqVQ7WL0oUfo_6Psv456T3BSSlAA-NQytBUHnb4d30LeRL-NtNIouS8Iiu5nhdqpTMUc6vJc-IkfTeiyo8_KBmk"/>
+</div>
+<p class="text-body-md text-on-surface">Amadou Bamba</p>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-secondary-container/30 text-secondary text-[11px] font-bold uppercase">Campagne Korité</span>
+</td>
+<td class="px-lg py-md font-bold text-on-surface">
+                                    10,000 FCFA
+                                </td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">person_edit</span>
+<span class="text-body-md text-on-surface-variant">Gérant: S. Kane</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-xs text-success font-bold text-xs uppercase">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Vérifié
+                                    </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface-variant/10 border-t border-outline-variant/10 flex justify-between items-center">
+<p class="text-label-sm text-on-surface-variant">Affichage de 3 sur 342 transactions</p>
+<div class="flex gap-sm">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">1</button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 glass-card p-lg rounded-xl border-l-4 border-l-success">
+<div class="flex gap-lg">
+<span class="material-symbols-outlined text-success text-[40px]">security</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Rapport d'Intégrité Automatisé</h4>
+<p class="body-md text-on-surface-variant mt-xs">
+                                Ce journal d'audit est généré par un système immuable. Toute modification de données historiques est enregistrée et signalée immédiatement au Coach Superviseur.
+                            </p>
+</div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary text-headline-lg mb-sm">verified</span>
+<p class="font-label-md text-label-md text-on-surface">Dernière vérification</p>
+<p class="text-body-md font-bold text-success">Aujourd'hui à 08:45</p>
+</div>
+</div>
+</div>
+</main>
+
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant/10 h-16">
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:w-1 after:h-1 after:bg-primary after:rounded-full after:mt-1" href="coach-dashboard.html">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-sm text-[10px]">Audit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="connexion.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-sm text-[10px]">Quitter</span>
+</a>
+</nav>
+<script>
+      
+        document.querySelectorAll('.audit-table-row').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('scale-[0.99]');
+                setTimeout(() => row.classList.remove('scale-[0.99]'), 100);
+            });
+        });
+
+       
+        const exportBtn = document.querySelector('button span + span')?.parentElement;
+        if(exportBtn) {
+            exportBtn.addEventListener('mouseenter', () => {
+                exportBtn.style.transform = 'translateY(-2px)';
+            });
+            exportBtn.addEventListener('mouseleave', () => {
+                exportBtn.style.transform = 'translateY(0)';
+            });
+        }
+    </script>
+</body></html>

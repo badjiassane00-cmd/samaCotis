@@ -1,0 +1,249 @@
+<!DOCTYPE html><html class="light" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Inscription | CotisPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#cdaa53",
+                        "outline": "#867366",
+                        "secondary-container": "#a1e7ff",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "tertiary": "#765a05",
+                        "primary-fixed-dim": "#ffb77d",
+                        "primary-fixed": "#ffdcc3",
+                        "tertiary-fixed": "#ffdf96",
+                        "on-secondary-fixed": "#001f27",
+                        "on-primary": "#ffffff",
+                        "secondary": "#13677b",
+                        "inverse-on-surface": "#f2f1ed",
+                        "on-error": "#ffffff",
+                        "primary": "#904d00",
+                        "on-tertiary-fixed": "#251a00",
+                        "on-tertiary-container": "#533f00",
+                        "on-surface-variant": "#544438",
+                        "surface-dim": "#dbdad6",
+                        "surface-container": "#efeeea",
+                        "inverse-surface": "#2f312e",
+                        "secondary-fixed-dim": "#8bd1e8",
+                        "surface": "#faf9f5",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1b1c1a",
+                        "on-primary-container": "#663500",
+                        "primary-container": "#f2994a",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#b2ebff",
+                        "surface-variant": "#e3e2df",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#ffb77d",
+                        "surface-bright": "#faf9f5",
+                        "surface-tint": "#904d00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f4f0",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "on-primary-fixed": "#2f1500",
+                        "background": "#faf9f5",
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "surface-container-high": "#e9e8e4",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#d9c2b3",
+                        "on-secondary-container": "#18697e",
+                        "surface-container-highest": "#e3e2df",
+                        "on-surface": "#1b1c1a",
+                        "on-primary-fixed-variant": "#6e3900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "margin-desktop": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "label-sm": ["Public Sans"],
+                        "body-lg": ["Public Sans"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-md": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "display": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bogolan-pattern {
+            background-image: radial-gradient(var(--tw-colors-outline-variant) 1px, transparent 0);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+        .btn-tactile {
+            border-bottom: 2px solid #6e3900;
+        }
+        .btn-tactile:active {
+            border-bottom-width: 0px;
+            transform: translateY(2px);
+        }
+        .form-shadow {
+            box-shadow: 0 12px 24px rgba(19, 103, 123, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen flex flex-col font-body-md text-on-surface overflow-x-hidden">
+
+<div class="fixed inset-0 bogolan-pattern pointer-events-none"></div>
+<main class="flex-1 flex flex-col px-margin-mobile pt-xl pb-lg relative z-10">
+
+<header class="mb-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-md shadow-lg">
+<span class="material-symbols-outlined text-on-primary text-[32px]">account_balance</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight"><h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight cursor-text" spellcheck="false" data-stitch-added-classes="cursor-text" style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; --tw-text-opacity: 1; color: rgb(144, 77, 0); text-align: start; outline: none !important; box-shadow: none !important;">SamaCotis</h1></h1>
+<p class="font-body-md text-on-surface-variant mt-xs">L'excellence de la gestion Teranga</p>
+</header>
+
+<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant/10 form-shadow mb-lg">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Bienvenue</h2>
+<p class="font-label-md text-on-surface-variant">Rejoignez l'élite fintech du Sénégal</p>
+</div>
+<form class="space-y-md" id="signupForm">
+
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant ml-xs">Prénom</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container p-md font-body-md transition-all outline-none" placeholder="Prénom" type="text">
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant ml-xs">Nom</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container p-md font-body-md transition-all outline-none" placeholder="Nom" type="text">
+</div>
+</div>
+
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant ml-xs">Email professionnel</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">mail</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container p-md pl-[48px] font-body-md transition-all outline-none" placeholder="email@exemple.sn" type="email">
+</div>
+</div>
+
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant ml-xs">Votre rôle</label>
+<div class="flex gap-sm">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="hidden peer" name="role" type="radio" value="apprenant">
+<div class="flex items-center justify-center gap-xs p-md rounded-lg border-2 border-transparent bg-surface-container-high peer-checked:bg-secondary-container peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-md text-on-secondary-container">Apprenant</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="role" type="radio" value="gerant">
+<div class="flex items-center justify-center gap-xs p-md rounded-lg border-2 border-transparent bg-surface-container-high peer-checked:bg-secondary-container peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="font-label-md text-on-secondary-container">Gérant</span>
+</div>
+</label>
+</div>
+</div>
+
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant ml-xs">Mot de passe</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">lock</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container p-md pl-[48px] font-body-md transition-all outline-none" placeholder="••••••••" type="password">
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] cursor-pointer" onclick="togglePassword(this)">visibility</span>
+</div>
+</div>
+
+<div class="flex items-start gap-sm p-sm bg-secondary-container/20 rounded-lg border border-secondary/10">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+<p class="text-label-sm text-on-secondary-container leading-tight">
+                        Vos données sont sécurisées selon les standards bancaires locaux. Transparence totale garantie.
+                    </p>
+</div>
+
+<button class="w-full bg-primary-container text-on-primary-fixed-variant font-headline-md py-md rounded-xl btn-tactile transition-all mt-lg flex items-center justify-center gap-sm" type="submit">
+                    Créer mon compte
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+</div>
+
+<footer class="mt-auto pt-lg text-center">
+<p class="font-body-md text-on-surface-variant">
+                Déjà membre ? 
+                <a class="text-secondary font-label-md hover:underline" href="#">Connectez-vous</a>
+</p>
+<div class="mt-xl flex justify-center items-center gap-md grayscale opacity-50">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A minimalist abstract representational icon of a Senegalese fintech authority, clean corporate lines, sandy beige background with a touch of orange. High key studio lighting, professional financial brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsTxyzEChIGgFW0bVJKkABU-096AfyRLV7ghLi65BOZnRSg1vwRxlTaQMD_QS6AV83fCRLNYWD9OJ2drPzLfip-i_6yZktT3GHgy7BdPHLSqKV_NIR2WmUQ612UH3ppwka44aOTiUhHpqmtq_-3zYYAuTtjqnvNJkYBMhtbNfLEDh2xuqeP0A7d0ba4DKN_EbXSoK79hSJa5LUzzRh0Q33ExA_ZGuHeLPese2ivm4J95O8IFh1LHAFWeohFcdm7UdTMYeSjirHVb0">
+</div>
+<span class="text-label-sm text-outline">Protégé par SENE-SECURE</span>
+</div>
+</footer>
+</main>
+
+<script>
+        function togglePassword(el) {
+            const input = el.previousElementSibling;
+            if (input.type === "password") {
+                input.type = "text";
+                el.innerText = "visibility_off";
+            } else {
+                input.type = "password";
+                el.innerText = "visibility";
+            }
+        }
+
+      
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Création...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Compte créé !';
+                btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+            }, 1500);
+        });
+    </script>
+
+
+
+</body></html>
