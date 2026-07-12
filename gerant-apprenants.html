@@ -10,103 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "on-tertiary-fixed-variant": "#5a4400",
-                    "secondary-container": "#a1e7ff",
-                    "outline": "#867366",
-                    "surface": "#faf9f5",
-                    "error-container": "#ffdad6",
-                    "error": "#ba1a1a",
-                    "secondary-fixed": "#b2ebff",
-                    "on-primary-container": "#663500",
-                    "surface-tint": "#904d00",
-                    "surface-dim": "#dbdad6",
-                    "inverse-surface": "#2f312e",
-                    "tertiary-fixed": "#ffdf96",
-                    "tertiary": "#765a05",
-                    "on-background": "#1b1c1a",
-                    "outline-variant": "#d9c2b3",
-                    "tertiary-fixed-dim": "#e7c268",
-                    "inverse-on-surface": "#f2f1ed",
-                    "background": "#faf9f5",
-                    "on-tertiary-fixed": "#251a00",
-                    "primary-container": "#f2994a",
-                    "surface-variant": "#e3e2df",
-                    "surface-container-high": "#e9e8e4",
-                    "on-primary": "#ffffff",
-                    "on-tertiary": "#ffffff",
-                    "on-tertiary-container": "#533f00",
-                    "on-secondary": "#ffffff",
-                    "on-error": "#ffffff",
-                    "on-secondary-container": "#18697e",
-                    "surface-container-lowest": "#ffffff",
-                    "surface-container": "#efeeea",
-                    "on-secondary-fixed": "#001f27",
-                    "on-secondary-fixed-variant": "#004e5f",
-                    "surface-bright": "#faf9f5",
-                    "on-error-container": "#93000a",
-                    "primary-fixed": "#ffdcc3",
-                    "primary-fixed-dim": "#ffb77d",
-                    "primary": "#904d00",
-                    "surface-container-low": "#f4f4f0",
-                    "surface-container-highest": "#e3e2df",
-                    "on-surface": "#1b1c1a",
-                    "tertiary-container": "#cdaa53",
-                    "secondary-fixed-dim": "#8bd1e8",
-                    "on-primary-fixed-variant": "#6e3900",
-                    "on-surface-variant": "#544438",
-                    "on-primary-fixed": "#2f1500",
-                    "secondary": "#13677b",
-                    "inverse-primary": "#ffb77d"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "xs": "4px",
-                    "lg": "24px",
-                    "margin-mobile": "20px",
-                    "md": "16px",
-                    "sm": "12px",
-                    "margin-desktop": "64px",
-                    "base": "8px",
-                    "gutter": "16px",
-                    "xl": "32px"
-            },
-            "fontFamily": {
-                    "display": ["Montserrat"],
-                    "label-md": ["Public Sans"],
-                    "headline-md": ["Montserrat"],
-                    "body-lg": ["Public Sans"],
-                    "headline-lg-mobile": ["Montserrat"],
-                    "headline-lg": ["Montserrat"],
-                    "label-sm": ["Public Sans"],
-                    "body-md": ["Public Sans"]
-            },
-            "fontSize": {
-                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
-                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
-                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
-            }
-          },
-        },
-      }
-    </script>
 <style>
         body { background-color: #faf9f5; }
         .material-symbols-outlined {
@@ -131,6 +34,7 @@
             pointer-events: none;
         }
     </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
 </head>
 <aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-lg w-64 bg-surface-container-low border-r border-outline-variant/10 z-50">
 <div class="px-lg">
@@ -210,14 +114,14 @@
 <p class="text-on-surface-variant font-body-md">Ajoutez vos apprenants un par un, importez un fichier Excel/CSV, ou laissez-les s'inscrire eux-mêmes.</p>
 </div>
 <div class="flex flex-wrap gap-sm">
-<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-surface-variant/10 transition-all" onclick="document.getElementById('import-panel').classList.toggle('hidden')">
+<label for="toggle-import" class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-surface-variant/10 transition-all cursor-pointer">
 <span class="material-symbols-outlined">upload_file</span>
 <span>Importer Excel/CSV</span>
-</button>
-<button class="bg-primary text-on-primary px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 btn-tactile hover:opacity-90 transition-all" onclick="document.getElementById('add-panel').classList.toggle('hidden')">
+</label>
+<label for="toggle-add" class="bg-primary text-on-primary px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 btn-tactile hover:opacity-90 transition-all cursor-pointer">
 <span class="material-symbols-outlined">person_add</span>
 <span>Ajouter un apprenant</span>
-</button>
+</label>
 </div>
 </section>
 
@@ -242,13 +146,14 @@
 </section>
 
 
-<section id="import-panel" class="hidden mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<input type="checkbox" id="toggle-import" class="hidden peer/import"/>
+<section id="import-panel" class="hidden peer-checked/import:!block mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
 <div class="flex items-center justify-between mb-md">
 <h4 class="font-headline-md text-on-surface flex items-center gap-2">
 <span class="material-symbols-outlined text-primary">upload_file</span>
 Importer un fichier Excel / CSV
 </h4>
-<button onclick="document.getElementById('import-panel').classList.add('hidden')" class="text-on-surface-variant hover:text-error">
+<label for="toggle-import" class="text-on-surface-variant hover:text-error cursor-pointer">
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
@@ -259,23 +164,24 @@ Importer un fichier Excel / CSV
 <input type="file" accept=".csv,.xlsx,.xls" class="hidden"/>
 </label>
 <div class="flex justify-end gap-sm mt-lg">
-<button class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10" onclick="document.getElementById('import-panel').classList.add('hidden')">Annuler</button>
-<button class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md btn-tactile" type="button">Lancer l'import</button>
+<label for="toggle-import" class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10 cursor-pointer">Annuler</label>
+<label for="toggle-import" class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md btn-tactile cursor-pointer">Lancer l'import</label>
 </div>
 </section>
 
 
-<section id="add-panel" class="hidden mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<input type="checkbox" id="toggle-add" class="hidden peer/add"/>
+<section id="add-panel" class="hidden peer-checked/add:!block mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
 <div class="flex items-center justify-between mb-md">
 <h4 class="font-headline-md text-on-surface flex items-center gap-2">
 <span class="material-symbols-outlined text-primary">person_add</span>
 Ajouter un apprenant manuellement
 </h4>
-<button onclick="document.getElementById('add-panel').classList.add('hidden')" class="text-on-surface-variant hover:text-error">
+<label for="toggle-add" class="text-on-surface-variant hover:text-error cursor-pointer">
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
-<form class="grid grid-cols-1 md:grid-cols-2 gap-lg" onsubmit="event.preventDefault(); document.getElementById('add-panel').classList.add('hidden');">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-lg" action="gerant-apprenants.html" method="get">
 <div class="space-y-xs">
 <label class="font-label-md text-on-surface-variant">Prénom</label>
 <input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="Ex: Awa" type="text"/>
@@ -298,7 +204,7 @@ Ajouter un apprenant manuellement
 <p class="text-xs text-on-surface-variant">Reprise des données : renseignez ici un historique antérieur à SamaCotis, s'il existe.</p>
 </div>
 <div class="md:col-span-2 flex justify-end gap-sm">
-<button class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10" type="button" onclick="document.getElementById('add-panel').classList.add('hidden')">Annuler</button>
+<label for="toggle-add" class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10 cursor-pointer">Annuler</label>
 <button class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md btn-tactile" type="submit">Enregistrer l'apprenant</button>
 </div>
 </form>
@@ -477,10 +383,4 @@ Ajouter un apprenant manuellement
 <a href="gerant-paiements.html" class="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
 <span class="material-symbols-outlined text-2xl">add</span>
 </a>
-<script>
-document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
-    card.addEventListener('mouseenter', () => { card.style.transform = 'translateY(-2px)'; card.style.transition = 'transform 0.3s ease'; });
-    card.addEventListener('mouseleave', () => { card.style.transform = 'translateY(0)'; });
-});
-</script>
 </body></html>

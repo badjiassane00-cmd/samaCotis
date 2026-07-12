@@ -2,106 +2,10 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>CotisPro - Saisie de Paiement</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "tertiary-container": "#cdaa53",
-                    "outline": "#867366",
-                    "secondary-container": "#a1e7ff",
-                    "tertiary-fixed-dim": "#e7c268",
-                    "tertiary": "#765a05",
-                    "primary-fixed-dim": "#ffb77d",
-                    "primary-fixed": "#ffdcc3",
-                    "tertiary-fixed": "#ffdf96",
-                    "on-secondary-fixed": "#001f27",
-                    "on-primary": "#ffffff",
-                    "secondary": "#13677b",
-                    "inverse-on-surface": "#f2f1ed",
-                    "on-error": "#ffffff",
-                    "primary": "#904d00",
-                    "on-tertiary-fixed": "#251a00",
-                    "on-tertiary-container": "#533f00",
-                    "on-surface-variant": "#544438",
-                    "surface-dim": "#dbdad6",
-                    "surface-container": "#efeeea",
-                    "inverse-surface": "#2f312e",
-                    "secondary-fixed-dim": "#8bd1e8",
-                    "surface": "#faf9f5",
-                    "on-error-container": "#93000a",
-                    "on-background": "#1b1c1a",
-                    "on-primary-container": "#663500",
-                    "primary-container": "#f2994a",
-                    "error-container": "#ffdad6",
-                    "secondary-fixed": "#b2ebff",
-                    "surface-variant": "#e3e2df",
-                    "on-secondary": "#ffffff",
-                    "inverse-primary": "#ffb77d",
-                    "surface-bright": "#faf9f5",
-                    "surface-tint": "#904d00",
-                    "surface-container-lowest": "#ffffff",
-                    "surface-container-low": "#f4f4f0",
-                    "on-secondary-fixed-variant": "#004e5f",
-                    "on-primary-fixed": "#2f1500",
-                    "background": "#faf9f5",
-                    "on-tertiary-fixed-variant": "#5a4400",
-                    "surface-container-high": "#e9e8e4",
-                    "error": "#ba1a1a",
-                    "on-tertiary": "#ffffff",
-                    "outline-variant": "#d9c2b3",
-                    "on-secondary-container": "#18697e",
-                    "surface-container-highest": "#e3e2df",
-                    "on-surface": "#1b1c1a",
-                    "on-primary-fixed-variant": "#6e3900"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "margin-mobile": "20px",
-                    "sm": "12px",
-                    "lg": "24px",
-                    "base": "8px",
-                    "xs": "4px",
-                    "md": "16px",
-                    "gutter": "16px",
-                    "margin-desktop": "64px",
-                    "xl": "32px"
-            },
-            "fontFamily": {
-                    "headline-lg": ["Montserrat"],
-                    "label-sm": ["Public Sans"],
-                    "body-lg": ["Public Sans"],
-                    "headline-md": ["Montserrat"],
-                    "headline-lg-mobile": ["Montserrat"],
-                    "label-md": ["Public Sans"],
-                    "body-md": ["Public Sans"],
-                    "display": ["Montserrat"]
-            },
-            "fontSize": {
-                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
-                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
-                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
-            }
-          },
-        },
-      }
-    </script>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -138,7 +42,8 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  </head>
+  <link rel="stylesheet" href="../assets/css/tailwind.css"/>
+</head>
 <body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
 
 <header class="fixed top-0 left-0 right-0 h-16 bg-surface/80 backdrop-blur-md z-30 flex justify-between items-center px-4 border-b border-outline-variant/10">
@@ -192,7 +97,8 @@
 <h3 class="font-label-md text-label-md text-on-surface-variant">Type de contribution</h3>
 <div class="grid grid-cols-1 gap-3" id="contributionTypes">
 
-<button class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright border-primary bg-primary/5" onclick="selectType(this, 'Hebdomadaire')">
+<label class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input checked class="peer sr-only" name="type_contribution" type="radio" value="hebdomadaire"/>
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
 <span class="material-symbols-outlined text-primary">calendar_view_week</span>
@@ -202,10 +108,11 @@
 <p class="text-label-sm text-on-surface-variant">Cotisation standard de base</p>
 </div>
 </div>
-<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle bg-primary border-primary"><div class="w-2 h-2 bg-white rounded-full"></div></div>
-</button>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle peer-checked:bg-primary peer-checked:border-primary"><div class="w-2 h-2 bg-white rounded-full"></div></div>
+</label>
 
-<button class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright" onclick="selectType(this, 'Anniversaire')">
+<label class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="peer sr-only" name="type_contribution" type="radio" value="anniversaire"/>
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
 <span class="material-symbols-outlined text-secondary">cake</span>
@@ -215,10 +122,11 @@
 <p class="text-label-sm text-on-surface-variant">Caisse événementielle spéciale</p>
 </div>
 </div>
-<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle"></div>
-</button>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle peer-checked:bg-primary peer-checked:border-primary"></div>
+</label>
 
-<button class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright" onclick="selectType(this, 'Décès')">
+<label class="contribution-card flex items-center justify-between p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-xl transition-all hover:bg-surface-bright cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="peer sr-only" name="type_contribution" type="radio" value="deces"/>
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center">
 <span class="material-symbols-outlined text-error">diversity_1</span>
@@ -228,8 +136,8 @@
 <p class="text-label-sm text-on-surface-variant">Fonds de solidarité sociale</p>
 </div>
 </div>
-<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle"></div>
-</button>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center radio-circle peer-checked:bg-primary peer-checked:border-primary"></div>
+</label>
 </div>
 </div>
 
@@ -285,96 +193,6 @@
 <span class="text-label-sm font-label-md mt-1">Me</span>
 </div>
 </nav>
-<script>
-        
-        const searchInput = document.getElementById('studentSearch');
-        const studentResult = document.getElementById('studentResult');
-        const amountInput = document.getElementById('amountInput');
-        const summaryCard = document.getElementById('summaryCard');
-        const summaryAmountText = document.getElementById('summaryAmount');
-        const fondsCommunText = document.getElementById('fondsCommun');
-        const fraisGestionText = document.getElementById('fraisGestion');
-        const summaryLabelText = document.getElementById('summaryLabel');
-        const submitBtn = document.getElementById('submitBtn');
-
-        let selectedType = 'Hebdomadaire';
-
-       
-        searchInput.addEventListener('input', (e) => {
-            if (e.target.value.length > 2) {
-                studentResult.classList.remove('hidden');
-                updateSummary();
-            } else {
-                studentResult.classList.add('hidden');
-                hideSummary();
-            }
-        });
-
-      
-        amountInput.addEventListener('input', () => {
-            if (amountInput.value > 0 && !studentResult.classList.contains('hidden')) {
-                showSummary();
-                updateSummary();
-            } else {
-                hideSummary();
-            }
-        });
-
-        function selectType(element, type) {
-        
-            document.querySelectorAll('.contribution-card').forEach(card => {
-                card.classList.remove('border-primary', 'bg-primary/5');
-                card.querySelector('.radio-circle').innerHTML = '';
-                card.querySelector('.radio-circle').classList.remove('bg-primary', 'border-primary');
-            });
-
-            // UI Active
-            element.classList.add('border-primary', 'bg-primary/5');
-            const radio = element.querySelector('.radio-circle');
-            radio.classList.add('bg-primary', 'border-primary');
-            radio.innerHTML = '<div class="w-2 h-2 bg-white rounded-full"></div>';
-
-            selectedType = type;
-            summaryLabelText.innerText = `Cotisation ${type}`;
-            updateSummary();
-        }
-
-        function showSummary() {
-            summaryCard.classList.remove('opacity-0', 'translate-y-4');
-            summaryCard.classList.add('opacity-100', 'translate-y-0');
-        }
-
-        function hideSummary() {
-            summaryCard.classList.add('opacity-0', 'translate-y-4');
-            summaryCard.classList.remove('opacity-100', 'translate-y-0');
-        }
-
-        function updateSummary() {
-            const amount = parseFloat(amountInput.value) || 0;
-            const communal = amount * 0.8;
-            const management = amount * 0.2;
-
-            summaryAmountText.innerText = `${amount.toLocaleString('fr-FR')} FCFA`;
-            fondsCommunText.innerText = `${communal.toLocaleString('fr-FR')} FCFA`;
-            fraisGestionText.innerText = `${management.toLocaleString('fr-FR')} FCFA`;
-
-         
-            submitBtn.disabled = amount <= 0 || studentResult.classList.contains('hidden');
-        }
-
-      
-        selectType(document.querySelector('.contribution-card'), 'Hebdomadaire');
-
-       
-        submitBtn.addEventListener('click', () => {
-            submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span><span>Traitement en cours...</span>';
-            setTimeout(() => {
-                submitBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span><span>Encaissement Réussi !</span>';
-                submitBtn.classList.remove('bg-primary');
-                submitBtn.classList.add('bg-secondary');
-            }, 1500);
-        });
-    </script>
 
 
 </body></html>

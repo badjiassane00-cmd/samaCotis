@@ -6,7 +6,6 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>SamaCotis - Nouveau Paiement</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap"
         rel="stylesheet" />
@@ -16,101 +15,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-tertiary-fixed-variant": "#5a4400",
-                        "secondary-container": "#a1e7ff",
-                        "outline": "#867366",
-                        "surface": "#faf9f5",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "secondary-fixed": "#b2ebff",
-                        "on-primary-container": "#663500",
-                        "surface-tint": "#904d00",
-                        "surface-dim": "#dbdad6",
-                        "inverse-surface": "#2f312e",
-                        "tertiary-fixed": "#ffdf96",
-                        "tertiary": "#765a05",
-                        "on-background": "#1b1c1a",
-                        "outline-variant": "#d9c2b3",
-                        "tertiary-fixed-dim": "#e7c268",
-                        "inverse-on-surface": "#f2f1ed",
-                        "background": "#faf9f5",
-                        "on-tertiary-fixed": "#251a00",
-                        "primary-container": "#f2994a",
-                        "surface-variant": "#e3e2df",
-                        "surface-container-high": "#e9e8e4",
-                        "on-primary": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "on-tertiary-container": "#533f00",
-                        "on-secondary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "on-secondary-container": "#18697e",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container": "#efeeea",
-                        "on-secondary-fixed": "#001f27",
-                        "on-secondary-fixed-variant": "#004e5f",
-                        "surface-bright": "#faf9f5",
-                        "on-error-container": "#93000a",
-                        "primary-fixed": "#ffdcc3",
-                        "primary-fixed-dim": "#ffb77d",
-                        "primary": "#904d00",
-                        "surface-container-low": "#f4f4f0",
-                        "surface-container-highest": "#e3e2df",
-                        "on-surface": "#1b1c1a",
-                        "tertiary-container": "#cdaa53",
-                        "secondary-fixed-dim": "#8bd1e8",
-                        "on-primary-fixed-variant": "#6e3900",
-                        "on-surface-variant": "#544438",
-                        "on-primary-fixed": "#2f1500",
-                        "secondary": "#13677b",
-                        "inverse-primary": "#ffb77d"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "xs": "4px",
-                        "lg": "24px",
-                        "margin-mobile": "20px",
-                        "md": "16px",
-                        "sm": "12px",
-                        "margin-desktop": "64px",
-                        "base": "8px",
-                        "gutter": "16px",
-                        "xl": "32px"
-                    },
-                    "fontFamily": {
-                        "display": ["Montserrat"],
-                        "label-md": ["Public Sans"],
-                        "headline-md": ["Montserrat"],
-                        "body-lg": ["Public Sans"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "headline-lg": ["Montserrat"],
-                        "label-sm": ["Public Sans"],
-                        "body-md": ["Public Sans"]
-                    },
-                    "fontSize": {
-                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
-                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
-                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
-                    }
-                },
-            },
-        }
-    </script>
     <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -145,6 +49,7 @@
             border-radius: 10px;
         }
     </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
 </head>
 
 <body class="bg-background text-on-background font-body-md min-h-screen">
@@ -279,7 +184,7 @@
                                     <div class="relative">
                                         <input
                                             class="w-full px-md py-md bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all font-bold text-headline-md text-secondary"
-                                            id="amount-input" placeholder="0.00" type="number" />
+                                            id="amount-input" placeholder="0.00" type="number" value="3000" />
                                     </div>
                                     <p class="text-xs text-on-surface-variant">Montant hebdomadaire standard : 1,000
                                         FCFA</p>
@@ -308,14 +213,25 @@
                                 </div>
                             </div>
 
-                            <div class="bg-secondary/5 rounded-xl p-md border border-secondary/10 hidden transform transition-all duration-300"
+                            <div class="bg-secondary/5 rounded-xl p-md border border-secondary/10 transform transition-all duration-300"
                                 id="distribution-card">
                                 <h3 class="font-label-md text-secondary flex items-center gap-xs mb-sm">
                                     <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
                                     Ventilation automatique
                                 </h3>
                                 <div class="space-y-xs" id="distribution-list">
-
+                                    <div class="flex justify-between items-center text-sm">
+                                        <span class="text-on-surface-variant">Semaine n°12 — 1 000 FCFA</span>
+                                        <span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-sm">
+                                        <span class="text-on-surface-variant">Semaine n°13 — 1 000 FCFA</span>
+                                        <span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-sm">
+                                        <span class="text-on-surface-variant">Semaine n°14 — 1 000 FCFA</span>
+                                        <span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -362,18 +278,18 @@
                             </div>
                             <div class="bg-surface-container-low p-md rounded-lg flex justify-between items-center">
                                 <span class="font-label-md text-on-surface">Total à encaisser</span>
-                                <span class="text-headline-md font-bold text-secondary" id="summary-total">0 FCFA</span>
+                                <span class="text-headline-md font-bold text-secondary" id="summary-total">3 000 FCFA</span>
                             </div>
                             <div class="pt-md">
-                                <button
+                                <a href="gerant-dashboard.html"
                                     class="w-full bg-primary text-on-primary font-bold py-md px-md rounded-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-sm">
                                     <span class="material-symbols-outlined">verified_user</span>
                                     Valider l'encaissement
-                                </button>
-                                <button
-                                    class="w-full mt-md py-sm px-md text-on-surface-variant font-label-md hover:bg-surface-variant/10 rounded-lg transition-colors">
+                                </a>
+                                <a href="gerant-dashboard.html"
+                                    class="w-full mt-md py-sm px-md text-on-surface-variant font-label-md hover:bg-surface-variant/10 rounded-lg transition-colors flex items-center justify-center">
                                     Annuler la saisie
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -416,64 +332,6 @@
         class="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
         <span class="material-symbols-outlined text-2xl">add</span>
     </a>
-    <script>
-        const amountInput = document.getElementById('amount-input');
-        const summaryTotal = document.getElementById('summary-total');
-        const distributionCard = document.getElementById('distribution-card');
-        const distributionList = document.getElementById('distribution-list');
-
-        amountInput.addEventListener('input', (e) => {
-            const val = parseInt(e.target.value) || 0;
-            summaryTotal.textContent = `${val.toLocaleString()} FCFA`;
-
-            if (val > 1000) {
-                distributionCard.classList.remove('hidden');
-                updateDistribution(val);
-            } else {
-                distributionCard.classList.add('hidden');
-            }
-        });
-
-        function updateDistribution(total) {
-            const weeks = Math.floor(total / 1000);
-            const remainder = total % 1000;
-            let html = '';
-
-            for (let i = 1; i <= weeks; i++) {
-                html += `
-                    <div class="flex justify-between items-center text-sm py-1 border-b border-secondary/5">
-                        <span class="text-secondary/70">Semaine ${i}</span>
-                        <span class="font-bold text-secondary">1,000 FCFA</span>
-                    </div>
-                `;
-            }
-
-            if (remainder > 0) {
-                html += `
-                    <div class="flex justify-between items-center text-sm py-1">
-                        <span class="text-primary/70">Reliquat (Crédit)</span>
-                        <span class="font-bold text-primary">${remainder.toLocaleString()} FCFA</span>
-                    </div>
-                `;
-            }
-
-            distributionList.innerHTML = html;
-        }
-
-
-        const buttons = document.querySelectorAll('button');
-        buttons.forEach(btn => {
-            btn.addEventListener('mousedown', () => {
-                btn.classList.add('scale-95');
-            });
-            btn.addEventListener('mouseup', () => {
-                btn.classList.remove('scale-95');
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.classList.remove('scale-95');
-            });
-        });
-    </script>
 </body>
 
 </html>

@@ -2,103 +2,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Inscription | CotisPro</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary-container": "#cdaa53",
-                        "outline": "#867366",
-                        "secondary-container": "#a1e7ff",
-                        "tertiary-fixed-dim": "#e7c268",
-                        "tertiary": "#765a05",
-                        "primary-fixed-dim": "#ffb77d",
-                        "primary-fixed": "#ffdcc3",
-                        "tertiary-fixed": "#ffdf96",
-                        "on-secondary-fixed": "#001f27",
-                        "on-primary": "#ffffff",
-                        "secondary": "#13677b",
-                        "inverse-on-surface": "#f2f1ed",
-                        "on-error": "#ffffff",
-                        "primary": "#904d00",
-                        "on-tertiary-fixed": "#251a00",
-                        "on-tertiary-container": "#533f00",
-                        "on-surface-variant": "#544438",
-                        "surface-dim": "#dbdad6",
-                        "surface-container": "#efeeea",
-                        "inverse-surface": "#2f312e",
-                        "secondary-fixed-dim": "#8bd1e8",
-                        "surface": "#faf9f5",
-                        "on-error-container": "#93000a",
-                        "on-background": "#1b1c1a",
-                        "on-primary-container": "#663500",
-                        "primary-container": "#f2994a",
-                        "error-container": "#ffdad6",
-                        "secondary-fixed": "#b2ebff",
-                        "surface-variant": "#e3e2df",
-                        "on-secondary": "#ffffff",
-                        "inverse-primary": "#ffb77d",
-                        "surface-bright": "#faf9f5",
-                        "surface-tint": "#904d00",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#f4f4f0",
-                        "on-secondary-fixed-variant": "#004e5f",
-                        "on-primary-fixed": "#2f1500",
-                        "background": "#faf9f5",
-                        "on-tertiary-fixed-variant": "#5a4400",
-                        "surface-container-high": "#e9e8e4",
-                        "error": "#ba1a1a",
-                        "on-tertiary": "#ffffff",
-                        "outline-variant": "#d9c2b3",
-                        "on-secondary-container": "#18697e",
-                        "surface-container-highest": "#e3e2df",
-                        "on-surface": "#1b1c1a",
-                        "on-primary-fixed-variant": "#6e3900"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.8px",
-                        "xl": "12px",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "20px",
-                        "sm": "12px",
-                        "lg": "24px",
-                        "base": "8px",
-                        "xs": "4px",
-                        "md": "16px",
-                        "gutter": "16px",
-                        "margin-desktop": "64px",
-                        "xl": "32px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Montserrat"],
-                        "label-sm": ["Public Sans"],
-                        "body-lg": ["Public Sans"],
-                        "headline-md": ["Montserrat"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "label-md": ["Public Sans"],
-                        "body-md": ["Public Sans"],
-                        "display": ["Montserrat"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
-                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
-                    }
-                },
-            },
-        }
-    </script>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -119,6 +23,7 @@
             box-shadow: 0 12px 24px rgba(19, 103, 123, 0.04);
         }
     </style>
+<link rel="stylesheet" href="../assets/css/tailwind.css"/>
 </head>
 <body class="bg-surface min-h-screen flex flex-col font-body-md text-on-surface overflow-x-hidden">
 
@@ -138,7 +43,7 @@
 <h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Bienvenue</h2>
 <p class="font-label-md text-on-surface-variant">Rejoignez l'élite fintech du Sénégal</p>
 </div>
-<form class="space-y-md" id="signupForm">
+<form class="space-y-md" id="signupForm" action="espaceApprenant.html" method="get">
 
 <div class="grid grid-cols-2 gap-sm">
 <div class="space-y-xs">
@@ -184,7 +89,7 @@
 <div class="relative">
 <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">lock</span>
 <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container p-md pl-[48px] font-body-md transition-all outline-none" placeholder="••••••••" type="password">
-<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] cursor-pointer" onclick="togglePassword(this)">visibility</span>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] cursor-pointer">visibility</span>
 </div>
 </div>
 
@@ -205,7 +110,7 @@
 <footer class="mt-auto pt-lg text-center">
 <p class="font-body-md text-on-surface-variant">
                 Déjà membre ? 
-                <a class="text-secondary font-label-md hover:underline" href="#">Connectez-vous</a>
+                <a class="text-secondary font-label-md hover:underline" href="connexion.html">Connectez-vous</a>
 </p>
 <div class="mt-xl flex justify-center items-center gap-md grayscale opacity-50">
 <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
@@ -215,34 +120,6 @@
 </div>
 </footer>
 </main>
-
-<script>
-        function togglePassword(el) {
-            const input = el.previousElementSibling;
-            if (input.type === "password") {
-                input.type = "text";
-                el.innerText = "visibility_off";
-            } else {
-                input.type = "password";
-                el.innerText = "visibility";
-            }
-        }
-
-      
-        document.getElementById('signupForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button');
-            const originalContent = btn.innerHTML;
-            
-            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Création...';
-            btn.disabled = true;
-            
-            setTimeout(() => {
-                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Compte créé !';
-                btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
-            }, 1500);
-        });
-    </script>
 
 
 
