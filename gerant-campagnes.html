@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SamaCotis - Gestion des Campagnes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<style>
+        body { background-color: #faf9f5; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-fill { font-variation-settings: 'FILL' 1; }
+        
+       
+        .btn-tactile {
+            position: relative;
+            box-shadow: 0 2px 0 0 rgba(144, 77, 0, 1);
+        }
+        .btn-tactile:active {
+            top: 2px;
+            box-shadow: none;
+        }
+
+      
+        .bogolan-overlay {
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
+</head>
+<body class="font-body-md text-on-surface">
+
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-lg w-64 bg-surface-container-low border-r border-outline-variant/10 z-50">
+<div class="px-lg">
+<a href="gerant-dashboard.html" class="block mb-xl">
+<h1 class="font-display text-headline-md font-bold text-primary">SamaCotis</h1>
+</a>
+<div class="flex items-center gap-md mb-xl p-md bg-surface-container-lowest rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">G</div>
+<div>
+<p class="font-label-md text-on-surface">Gestion de Classe</p>
+<p class="text-xs text-on-surface-variant">Espace Gérant</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-md">Suivi Hebdo</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-paiements.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Paiements</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 transition-colors duration-200" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-md">Campagnes</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md">Apprenants</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<a href="gerant-paiements.html" class="w-full bg-primary text-on-primary font-bold py-md px-lg rounded-xl flex items-center justify-center gap-base btn-tactile hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Nouvelle Cotisation</span>
+</a>
+<div class="mt-lg pt-lg border-t border-outline-variant/10 space-y-1">
+
+<a class="flex items-center gap-md p-md text-error hover:bg-error-container/10 rounded-lg transition-colors" href="connexion.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</div>
+</aside>
+
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base bg-background md:pl-[280px]">
+<div class="flex items-center gap-sm">
+<span class="md:hidden font-display text-headline-md font-bold text-primary">SamaCotis</span>
+<div class="hidden md:block">
+<h2 class="font-headline-md text-primary">Campagnes</h2>
+<p class="font-label-sm text-on-surface-variant">Gérez vos collectes communautaires</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/10 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop md:ml-64 min-h-screen">
+
+<section class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div class="max-w-2xl">
+<h3 class="font-headline-lg text-on-surface mb-xs">Solidarité &amp; Teranga</h3>
+<p class="text-on-surface-variant font-body-md">SamaCotis facilite la gestion de vos fonds mutuels avec transparence et bienveillance.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 btn-tactile hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">campaign</span>
+<span>Nouvelle Campagne</span>
+</button>
+</section>
+
+<section class="mb-xl">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="w-2 h-6 bg-primary rounded-full"></span>
+                    Campagnes en cours
+                </h4>
+<a class="text-secondary font-label-md hover:underline" href="gerant-campagnes.html">Voir tout</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden flex flex-col group hover:shadow-md transition-shadow relative">
+<div class="h-2 bg-tertiary"></div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div class="bg-tertiary/10 p-sm rounded-lg text-tertiary">
+<span class="material-symbols-outlined">cake</span>
+</div>
+<span class="bg-tertiary/15 text-tertiary font-label-sm px-sm py-1 rounded-full">Fin de mois</span>
+</div>
+<h5 class="font-headline-md text-on-surface mb-base">Anniversaire - Mariam D.</h5>
+<p class="text-on-surface-variant font-body-md mb-lg">Collecte mensuelle pour célébrer les naissances du mois. Montant fixe pour tous.</p>
+<div class="space-y-sm mb-lg">
+<div class="flex justify-between font-label-md">
+<span class="text-on-surface-variant">Montant par membre</span>
+<span class="text-primary font-bold">5 000 FCFA</span>
+</div>
+<div class="flex justify-between font-label-md">
+<span class="text-on-surface-variant">Progression</span>
+<span class="text-on-surface">65%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm">
+<button class="flex-1 py-sm border border-outline-variant rounded-lg font-label-md hover:bg-surface-variant/10 transition-colors">Détails</button>
+<button class="flex-1 py-sm bg-primary text-on-primary rounded-lg font-label-md btn-tactile">Cotiser</button>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden flex flex-col group hover:shadow-md transition-shadow relative">
+<div class="h-2 bg-secondary"></div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div class="bg-secondary/10 p-sm rounded-lg text-secondary">
+<span class="material-symbols-outlined">church</span>
+</div>
+<span class="bg-error-container text-error font-label-sm px-sm py-1 rounded-full">Urgent : 3 jours</span>
+</div>
+<h5 class="font-headline-md text-on-surface mb-base">Soutien Famille Diallo</h5>
+<p class="text-on-surface-variant font-body-md mb-lg">Cagnotte de solidarité suite au décès d'un membre. Délai strict de 7 jours.</p>
+<div class="space-y-sm mb-lg">
+<div class="flex justify-between font-label-md">
+<span class="text-on-surface-variant">Montant</span>
+<span class="text-secondary font-bold">Libre</span>
+</div>
+<div class="flex justify-between font-label-md">
+<span class="text-on-surface-variant">Récolté</span>
+<span class="text-on-surface">142 500 FCFA</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[40%] rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="mt-auto flex gap-sm">
+<button class="flex-1 py-sm border border-outline-variant rounded-lg font-label-md hover:bg-surface-variant/10 transition-colors">Détails</button>
+<button class="flex-1 py-sm bg-primary text-on-primary rounded-lg font-label-md btn-tactile">Cotiser</button>
+</div>
+</div>
+</div>
+
+<div class="hidden lg:block relative rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A warm and inviting photograph of a diverse group of African community members smiling and talking together in a bright, modern interior space filled with natural light. The atmosphere is professional yet communal, representing the spirit of Teranga. The lighting is soft and golden, with high-key whites and warm beige tones reflecting the brand's 'Purely Light' aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHB-ytt2MmFDo-tFFySrQR86RiQESkIybhzE4-XUIS0oeeUQV1eVbDk8BdniCnMvQmghDRitY9ZuzbJ6kmCe9jHTYFgefx0OZr1JFagBOXWYdaB9Z5zVkGYRX51xfB_ee71l8ESB65Mkhr93B7m0kgI9wFhPY6dVu9lVqkzEOjMokP7a0TIzOfSqZ-mlsfCaeKuKGGgghluUhoqr9okscdoIvojZppmhzgdyZKUpOqw7e3umC1i7WrQXqQPOki7bImTPRzACuyyas')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-lg">
+<h5 class="font-headline-md text-white">Impact Social</h5>
+<p class="text-white/80 font-label-md">Votre solidarité a déjà soutenu 14 familles ce mois-ci.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="mb-xl">
+<h4 class="font-headline-md text-on-surface mb-lg flex items-center gap-2">
+<span class="w-2 h-6 bg-secondary rounded-full"></span>
+                Historique des campagnes
+            </h4>
+<div class="bg-surface-container-low p-lg rounded-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/10">
+<th class="py-md font-label-md text-on-surface-variant uppercase tracking-wider">Campagne</th>
+<th class="py-md font-label-md text-on-surface-variant uppercase tracking-wider">Type</th>
+<th class="py-md font-label-md text-on-surface-variant uppercase tracking-wider">Statut</th>
+<th class="py-md font-label-md text-on-surface-variant uppercase tracking-wider">Total</th>
+<th class="py-md font-label-md text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-variant/10 transition-colors">
+<td class="py-lg">
+<div class="font-label-md text-on-surface">Tabaski 2023</div>
+<div class="text-label-sm text-on-surface-variant">Clôturée le 20/06/2023</div>
+</td>
+<td class="py-lg">
+<span class="text-label-sm bg-surface-container-high px-sm py-1 rounded-full">Événement</span>
+</td>
+<td class="py-lg">
+<div class="flex items-center gap-base text-secondary font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-label-sm">Versé</span>
+</div>
+</td>
+<td class="py-lg font-bold text-on-surface">850 000 FCFA</td>
+<td class="py-lg text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-sm">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant/10 transition-colors">
+<td class="py-lg">
+<div class="font-label-md text-on-surface">Naissance Bébé Fatou</div>
+<div class="text-label-sm text-on-surface-variant">Clôturée le 15/05/2023</div>
+</td>
+<td class="py-lg">
+<span class="text-label-sm bg-surface-container-high px-sm py-1 rounded-full">Heureux événement</span>
+</td>
+<td class="py-lg">
+<div class="flex items-center gap-base text-secondary font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-label-sm">Versé</span>
+</div>
+</td>
+<td class="py-lg font-bold text-on-surface">25 000 FCFA</td>
+<td class="py-lg text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-sm">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant/10 h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Trésor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-sm text-[10px]">Suivi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:w-1 after:h-1 after:bg-primary after:rounded-full after:mt-1" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-sm text-[10px]">Campagnes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-[10px]">Apprenants</span>
+</a>
+</nav>
+<a href="gerant-paiements.html" class="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-2xl">add</span>
+</a>
+
+<button class="fixed bottom-24 right-margin-mobile md:hidden bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center btn-tactile z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</body></html>

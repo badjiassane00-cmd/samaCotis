@@ -1,0 +1,252 @@
+<!DOCTYPE html><html class="light" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CotisPro - Gestion des Campagnes</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bogolan-pattern {
+            background-color: transparent;
+            background-image:  radial-gradient(#904d00 0.5px, transparent 0.5px), radial-gradient(#904d00 0.5px, #faf9f5 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0,10px 10px;
+            opacity: 0.05;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f4f4f0;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d9c2b3;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/css/tailwind.css"/>
+</head>
+<body class="bg-surface font-body-md text-on-surface custom-scrollbar">
+
+<nav class="fixed top-0 right-0 left-0 z-30 flex justify-between items-center px-gutter w-full h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant transition-all duration-300">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary font-bold">campaign</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary"><h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight cursor-text" spellcheck="false" data-stitch-added-classes="cursor-text" style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-size: 24px; font-weight: 700; line-height: 32px; letter-spacing: -0.025em; --tw-text-opacity: 1; color: rgb(144, 77, 0); background-color: rgb(250, 249, 245); outline: none !important; box-shadow: none !important;">SamaCotis</h1></h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling Senegalese woman in professional attire, her hair styled elegantly, against a soft-focus warm beige background that reflects the fintech's brand palette of sand and orange tones. The lighting is natural and bright, conveying warmth and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8txRXe7CHRCRbbygvKhyuJ6t4UETHQuJ3ap1ALy_-Br-OlWf3h_MoQSRc5lrEDXJp_cTg4xGf8yQOLmk56TWxisN4ZeDX0RZg5_zUcybU7jVVSI-FN1ohUuHkq0i-KsGKZo8UNlJxazgqgCZyEap2ZzOBe8yYjTv7dX2lqwWG7mPYht9fxU7yjULA7EQvOsmyzPuHkx1DpIdgxaRA_MKnTykc7MxjyIBYcCjofTrVr3hLE2WkTABGyE6UbBVKAl3Agp108BIrV2w">
+</div>
+</div>
+</nav>
+
+<aside class="fixed left-0 top-0 z-40 h-screen w-64 hidden md:flex flex-col bg-surface border-r border-outline-variant shadow-sm">
+<div class="p-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">CotisPro</h1>
+<p class="text-on-surface-variant font-label-sm">Elite Fintech Command</p>
+</div>
+<nav class="flex-1 px-sm space-y-2 mt-4">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-body-md hover:bg-surface-variant hover:text-primary transition-colors duration-200 rounded-lg" href="tableauBord.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-body-md hover:bg-surface-variant hover:text-primary transition-colors duration-200 rounded-lg" href="hebdomodaire.html">
+<span class="material-symbols-outlined">payments</span> Tracking
+            </a>
+<a class="flex items-center gap-3 p-3 text-primary font-bold border-r-2 border-primary bg-surface-variant/30 transition-colors duration-200 rounded-lg" href="campagne.html">
+<span class="material-symbols-outlined">event_repeat</span> Campaigns
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-body-md hover:bg-surface-variant hover:text-primary transition-colors duration-200 rounded-lg" href="journalAudit.html">
+<span class="material-symbols-outlined">history_edu</span> Audit
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-body-md hover:bg-surface-variant hover:text-primary transition-colors duration-200 rounded-lg" href="espaceApprenant.html">
+<span class="material-symbols-outlined">person</span> Profile
+            </a>
+</nav>
+<div class="p-lg mt-auto space-y-2">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary" href="espaceApprenant.html"><span class="material-symbols-outlined">settings</span> Settings</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-primary" href="connexion.html"><span class="material-symbols-outlined">logout</span> Logout</a>
+</div>
+</aside>
+
+<main class="md:ml-64 pt-20 pb-24 px-margin-mobile md:px-margin-desktop min-h-screen">
+
+<header class="mb-xl flex flex-col gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-on-surface">Collectes Solidaires</h2>
+<p class="text-on-surface-variant font-body-md">Gérez vos cagnottes et soutenez votre communauté avec Teranga.</p>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white py-4 px-6 rounded-xl font-label-md flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+<span class="material-symbols-outlined">add_circle</span> New Campaign
+            </button>
+</header>
+
+<section class="flex gap-4 overflow-x-auto pb-4 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 scrollbar-hide">
+<div class="min-w-[160px] flex-1 bg-white p-lg rounded-xl border border-outline-variant shadow-sm">
+<p class="text-on-surface-variant font-label-sm uppercase mb-2">Total Collecté</p>
+<p class="font-headline-md text-primary">2.4M <span class="text-sm font-normal">CFA</span></p>
+</div>
+<div class="min-w-[160px] flex-1 bg-white p-lg rounded-xl border border-outline-variant shadow-sm">
+<p class="text-on-surface-variant font-label-sm uppercase mb-2">Actives</p>
+<p class="font-headline-md text-secondary">03</p>
+</div>
+<div class="min-w-[160px] flex-1 bg-white p-lg rounded-xl border border-outline-variant shadow-sm">
+<p class="text-on-surface-variant font-label-sm uppercase mb-2">Contributeurs</p>
+<p class="font-headline-md text-tertiary">142</p>
+</div>
+</section>
+
+<section class="mt-xl">
+<h3 class="font-headline-md mb-md text-on-surface flex items-center gap-2">
+                En cours <span class="bg-error-container text-error text-xs px-2 py-0.5 rounded-full font-bold">2</span>
+</h3>
+<div class="grid gap-lg">
+
+<div class="relative bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm group">
+<div class="absolute inset-0 bogolan-pattern pointer-events-none"></div>
+<div class="p-lg relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cake</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Anniversaire de Mariam D.</h4>
+<p class="text-on-surface-variant text-sm">Cagnotte surprise - Dakar</p>
+</div>
+</div>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold px-2 py-1 rounded uppercase">3 jours restants</span>
+</div>
+
+<div class="mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span class="font-bold text-primary">450.000 FCFA <span class="font-normal text-on-surface-variant">(75%)</span></span>
+<span class="text-on-surface-variant">Objectif: 600.000</span>
+</div>
+<div class="h-2.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-white overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="A small avatar showing a young African professional man with short hair and a warm smile, against a light gray minimalist background. High-quality lighting, professional LinkedIn-style photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6amk-p77A5AG9YkwBfhTv8JnbTuiXytR1yW4-1tgJ1TdCjB0brbqSL_efVdO9qREwXO5fxkNlpPJ6FQDE3wI244seZoJ_TTsToyAdtMDTjmEZ38CPrLcJO4G23FgZ584CLxaX9-q4wH99qJ158G45Sq_Alboa_Sgt9G3A7QeJo9I6iFBioedn8c06BWZKuXpVMcYRRIxMkFizlTsG6aTxH9grItPLRKTxWjwxjlg268h-wUVKaHSvBkq57aqO5ZvTW_O1y3ZFUa0">
+</div>
+<div class="w-6 h-6 rounded-full border border-white overflow-hidden bg-slate-300">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a serene African woman with a beautiful skin tone, bright eyes, and a minimalist aesthetic. Soft, diffuse light illuminates her face, conveying a sense of community and warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUoa6TfFP4-nGOajlEYA2Vjx7K9KaFbGqnqj3hPb9DPa4YAeSH_a8fERe0bM0Sw-m_QGClCZv2GF5RLkgy33sQPpva2ZPlcgr_dbBXhDnAjul_m7zmCG8zf2jv50SZ3-2Z4olGmRRTPRpJjdOec1-2BZfA_gA1MkC4YeToT_tCRGvs8wcnJAZrjGXgSmnRPFfs_DT8sTybDViyE9iIiBVCPPX4DzzoUgF8l_8KM6Ds01BLI2W1WhCGHyZRcd7KRZD3G9H6ZF6eKlU">
+</div>
+<div class="w-6 h-6 rounded-full border border-white bg-primary-container flex items-center justify-center text-[8px] font-bold text-on-primary-container">+12</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+                                Détails <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+
+<div class="relative bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="absolute inset-0 bogolan-pattern pointer-events-none"></div>
+<div class="p-lg relative">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Soutien Famille Diallo</h4>
+<p class="text-on-surface-variant text-sm">Entraide communautaire</p>
+</div>
+</div>
+<span class="bg-error-container text-error text-[10px] font-bold px-2 py-1 rounded uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">schedule</span>Urgent
+                            </span>
+</div>
+
+<div class="mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span class="font-bold text-secondary">1.200.000 FCFA <span class="font-normal text-on-surface-variant">(40%)</span></span>
+<span class="text-on-surface-variant">Objectif: 3.000.000</span>
+</div>
+<div class="h-2.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-on-surface-variant text-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">history</span> Dernier don il y a 2h
+                            </p>
+<button class="bg-primary text-white text-xs px-4 py-2 rounded-lg font-bold shadow-sm transition-transform active:scale-95">Contribuer</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="mt-xl">
+<h3 class="font-headline-md mb-md text-on-surface">Historique</h3>
+<div class="space-y-3">
+
+<div class="bg-surface-container-low p-md rounded-xl flex items-center justify-between border border-transparent hover:border-outline-variant transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-on-surface-variant/10 rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Bourses Étudiants Thiès</p>
+<p class="text-on-surface-variant text-xs">Terminée le 12 Mars 2024</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-on-surface">100%</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+
+<div class="bg-surface-container-low p-md rounded-xl flex items-center justify-between border border-transparent hover:border-outline-variant transition-all">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-on-surface-variant/10 rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Fonds Santé Keur Massar</p>
+<p class="text-on-surface-variant text-xs">Terminée le 05 Fév. 2024</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-on-surface">112%</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Success</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-high/90 backdrop-blur-xl md:hidden border-t border-outline-variant shadow-[0px_-8px_24px_rgba(144,77,0,0.15)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 scale-95 active:scale-90 transition-transform" href="tableauBord.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] uppercase font-bold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 scale-95 active:scale-90 transition-transform" href="hebdomodaire.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] uppercase font-bold mt-1">Track</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 scale-95 active:scale-90 transition-transform" href="campagne.html">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-[10px] uppercase font-bold mt-1">Camps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 scale-95 active:scale-90 transition-transform" href="espaceApprenant.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] uppercase font-bold mt-1">Me</span>
+</a>
+</nav>
+
+
+</body></html>

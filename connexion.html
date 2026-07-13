@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SamaCotis - Connexion</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Public+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Public+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #faf9f5; 
+            font-family: 'Public Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0 4px 12px 0 rgba(19, 103, 123, 0.04);
+        }
+        .btn-shadow {
+            border-bottom: 2px solid #6e3900;
+        }
+        .bogolan-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(144, 77, 0, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #13677b 0%, #001f27 100%);
+        }
+    </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
+</head>
+<body class="bg-background text-on-background">
+<main class="min-h-screen flex flex-col md:flex-row">
+
+<section class="hidden md:flex md:w-1/2 hero-gradient relative overflow-hidden items-center justify-center p-margin-desktop">
+
+<div class="absolute inset-0 opacity-10 bogolan-pattern"></div>
+<div class="relative z-10 max-w-lg text-white">
+<div class="mb-xl">
+<h1 class="font-display text-display text-white mb-md">SamaCotis</h1>
+<div class="h-1 w-24 bg-primary-container rounded-full"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-lg">L'épargne solidaire, modernisée pour vous.</h2>
+<p class="font-body-lg text-body-lg text-secondary-fixed opacity-90 mb-xl">
+                    Rejoignez des milliers de Sénégalais qui transforment leur avenir financier grâce à la puissance de la communauté. Sécurité, transparence et Teranga.
+                </p>
+
+
+
+<div class="absolute -bottom-20 -left-20 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary-container/10 rounded-full blur-3xl"></div>
+</section>
+
+<section class="w-full md:w-1/2 flex items-center justify-center p-margin-mobile md:p-margin-desktop bg-surface relative">
+
+<div class="absolute top-8 left-margin-mobile md:hidden">
+<h1 class="font-display text-headline-md text-primary font-bold">SamaCotis</h1>
+</div>
+<div class="w-full max-w-md">
+<div class="mb-xl">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-base">Bienvenue !</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Connectez-vous pour gérer vos cotisations.</p>
+</div>
+<form class="space-y-lg" id="loginForm" action="gerant-dashboard.html" method="get">
+
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Je me connecte en tant que</label>
+<div class="grid grid-cols-3 gap-sm">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input checked="" class="peer sr-only" name="role" type="radio" value="gerant"/>
+<span class="w-full text-center px-sm py-3 bg-[#F5F3EF] border border-outline-variant/30 rounded-lg text-label-sm font-bold text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all">Gérant</span>
+</label>
+<label class="relative flex items-center justify-center cursor-pointer">
+<input class="peer sr-only" name="role" type="radio" value="apprenant"/>
+<span class="w-full text-center px-sm py-3 bg-[#F5F3EF] border border-outline-variant/30 rounded-lg text-label-sm font-bold text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all">Apprenant</span>
+</label>
+<label class="relative flex items-center justify-center cursor-pointer">
+<input class="peer sr-only" name="role" type="radio" value="coach"/>
+<span class="w-full text-center px-sm py-3 bg-[#F5F3EF] border border-outline-variant/30 rounded-lg text-label-sm font-bold text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all">Coach</span>
+</label>
+</div>
+</div>
+
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email">Adresse email</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-[#F5F3EF] border border-outline-variant/30 rounded-lg font-body-md focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent outline-none transition-all" id="email" placeholder="nom@exemple.sn" type="email"/>
+</div>
+</div>
+
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Mot de passe</label>
+<a class="font-label-sm text-label-sm text-secondary hover:underline" href="#">Oublié ?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">lock</span>
+<input class="w-full pl-12 pr-12 py-4 bg-[#F5F3EF] border border-outline-variant/30 rounded-lg font-body-md focus:bg-white focus:ring-2 focus:ring-primary-container focus:border-transparent outline-none transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+
+<div class="flex items-center">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary-container transition-all cursor-pointer" id="remember" type="checkbox"/>
+<label class="ml-3 font-body-md text-body-md text-on-surface-variant cursor-pointer select-none" for="remember">Rester connecté</label>
+</div>
+
+<button class="w-full bg-primary-container hover:bg-[#d97706] text-white font-headline-md text-headline-md py-4 rounded-lg btn-shadow transition-all active:scale-[0.98] mt-lg" type="submit">
+                        Se connecter
+                    </button>
+</form>
+
+<div class="mt-xl text-center space-y-md">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Nouveau sur SamaCotis ? 
+                        <a class="text-primary font-bold hover:underline ml-1" href="inscription.html">Créer un compte</a>
+</p>
+<div class="flex items-center justify-center space-x-lg pt-lg border-t border-outline-variant/20">
+<button class="flex items-center text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-2">help</span> Aide
+                        </button>
+<button class="flex items-center text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-2">language</span> FR
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

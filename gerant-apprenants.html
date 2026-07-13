@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SamaCotis - Gestion des Apprenants</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<style>
+        body { background-color: #faf9f5; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-fill { font-variation-settings: 'FILL' 1; }
+        
+      
+        .btn-tactile {
+            position: relative;
+            box-shadow: 0 2px 0 0 rgba(144, 77, 0, 1);
+        }
+        .btn-tactile:active {
+            top: 2px;
+            box-shadow: none;
+        }
+
+     
+        .bogolan-overlay {
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+    </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
+</head>
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-lg w-64 bg-surface-container-low border-r border-outline-variant/10 z-50">
+<div class="px-lg">
+<a href="gerant-dashboard.html" class="block mb-xl">
+<h1 class="font-display text-headline-md font-bold text-primary">SamaCotis</h1>
+</a>
+<div class="flex items-center gap-md mb-xl p-md bg-surface-container-lowest rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">G</div>
+<div>
+<p class="font-label-md text-on-surface">Gestion de Classe</p>
+<p class="text-xs text-on-surface-variant">Espace Gérant</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-md">Suivi Hebdo</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-paiements.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Paiements</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-md">Campagnes</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 transition-colors duration-200" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md">Apprenants</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<a href="gerant-paiements.html" class="w-full bg-primary text-on-primary font-bold py-md px-lg rounded-xl flex items-center justify-center gap-base btn-tactile hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Nouvelle Cotisation</span>
+</a>
+<div class="mt-lg pt-lg border-t border-outline-variant/10 space-y-1">
+
+<a class="flex items-center gap-md p-md text-error hover:bg-error-container/10 rounded-lg transition-colors" href="connexion.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</div>
+</aside>
+
+<header class="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base bg-background md:pl-[280px]">
+<div class="flex items-center gap-sm">
+<span class="md:hidden font-display text-headline-md font-bold text-primary">SamaCotis</span>
+<div class="hidden md:block">
+<h2 class="font-headline-md text-primary">Apprenants</h2>
+<p class="font-label-sm text-on-surface-variant">Gestion de la classe et des inscriptions</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/10 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop md:ml-64 min-h-screen">
+
+<section class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-lg">
+<div class="max-w-2xl">
+<h3 class="font-headline-lg text-on-surface mb-xs">Ma classe</h3>
+<p class="text-on-surface-variant font-body-md">Ajoutez vos apprenants un par un, importez un fichier Excel/CSV, ou laissez-les s'inscrire eux-mêmes.</p>
+</div>
+<div class="flex flex-wrap gap-sm">
+<label for="toggle-import" class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-surface-variant/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Importer Excel/CSV</span>
+</label>
+<label for="toggle-add" class="bg-primary text-on-primary px-lg py-md rounded-lg font-bold flex items-center justify-center gap-2 btn-tactile hover:opacity-90 transition-all cursor-pointer">
+<span class="material-symbols-outlined">person_add</span>
+<span>Ajouter un apprenant</span>
+</label>
+</div>
+</section>
+
+
+<section class="grid grid-cols-2 md:grid-cols-4 gap-md mb-xl">
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<p class="font-label-md text-on-surface-variant mb-xs">Apprenants</p>
+<h3 class="font-display text-headline-lg text-primary">32</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<p class="font-label-md text-on-surface-variant mb-xs">À jour</p>
+<h3 class="font-display text-headline-lg text-secondary">24</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<p class="font-label-md text-on-surface-variant mb-xs">En retard</p>
+<h3 class="font-display text-headline-lg text-error">8</h3>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<p class="font-label-md text-on-surface-variant mb-xs">Passifs repris</p>
+<h3 class="font-display text-headline-lg text-tertiary">5</h3>
+</div>
+</section>
+
+
+<input type="checkbox" id="toggle-import" class="hidden peer/import"/>
+<section id="import-panel" class="hidden peer-checked/import:!block mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+Importer un fichier Excel / CSV
+</h4>
+<label for="toggle-import" class="text-on-surface-variant hover:text-error cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<label class="flex flex-col items-center justify-center gap-sm border-2 border-dashed border-outline-variant/40 rounded-xl p-xl cursor-pointer hover:bg-surface-variant/10 transition-all">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">cloud_upload</span>
+<span class="font-label-md text-on-surface">Cliquez ou déposez un fichier .xlsx / .csv</span>
+<span class="text-xs text-on-surface-variant">Colonnes attendues : Nom, Prénom, Classe, Email, Solde initial (passif)</span>
+<input type="file" accept=".csv,.xlsx,.xls" class="hidden"/>
+</label>
+<div class="flex justify-end gap-sm mt-lg">
+<label for="toggle-import" class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10 cursor-pointer">Annuler</label>
+<label for="toggle-import" class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md btn-tactile cursor-pointer">Lancer l'import</label>
+</div>
+</section>
+
+
+<input type="checkbox" id="toggle-add" class="hidden peer/add"/>
+<section id="add-panel" class="hidden peer-checked/add:!block mb-xl bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_add</span>
+Ajouter un apprenant manuellement
+</h4>
+<label for="toggle-add" class="text-on-surface-variant hover:text-error cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-lg" action="gerant-apprenants.html" method="get">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">Prénom</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="Ex: Awa" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">Nom</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="Ex: Maiga" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">Email</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="nom@exemple.sn" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant">Classe / Promotion</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="Ex: G3B" type="text"/>
+</div>
+<div class="space-y-xs md:col-span-2">
+<label class="font-label-md text-on-surface-variant">Solde / dette antérieure (passif, en FCFA)</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="0" type="number"/>
+<p class="text-xs text-on-surface-variant">Reprise des données : renseignez ici un historique antérieur à SamaCotis, s'il existe.</p>
+</div>
+<div class="md:col-span-2 flex justify-end gap-sm">
+<label for="toggle-add" class="px-lg py-sm rounded-lg border border-outline-variant font-label-md hover:bg-surface-variant/10 cursor-pointer">Annuler</label>
+<button class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md btn-tactile" type="submit">Enregistrer l'apprenant</button>
+</div>
+</form>
+</section>
+
+
+<section class="mb-lg flex flex-col md:flex-row gap-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-md py-sm bg-surface-container-lowest border border-outline-variant/20 rounded-lg focus:ring-2 focus:ring-primary" placeholder="Rechercher un apprenant..." type="text"/>
+</div>
+<select class="px-md py-sm bg-surface-container-lowest border border-outline-variant/20 rounded-lg font-label-md">
+<option>Toutes les classes</option>
+<option>G1C</option>
+<option>G2A</option>
+<option>G3B</option>
+</select>
+<select class="px-md py-sm bg-surface-container-lowest border border-outline-variant/20 rounded-lg font-label-md">
+<option>Tous les statuts</option>
+<option>À jour</option>
+<option>En retard</option>
+</select>
+</section>
+
+
+<section class="bg-surface-container-lowest rounded-xl soft-elevation border border-outline-variant/10 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant/10">
+<tr>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Apprenant</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Classe</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Contact</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Statut</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Total payé</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-xs font-bold text-primary">AM</div>
+<span class="text-sm font-medium">Awa Maiga</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">G3B</td>
+<td class="px-lg py-md text-sm text-on-surface-variant">awa.maiga@exemple.sn</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">À JOUR</span>
+</td>
+<td class="px-lg py-md text-sm font-bold">45 000 FCFA</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Retirer">
+<span class="material-symbols-outlined text-[20px]">person_remove</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-xs font-bold text-secondary">CD</div>
+<span class="text-sm font-medium">Cheikh Diop</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">G2A</td>
+<td class="px-lg py-md text-sm text-on-surface-variant">cheikh.diop@exemple.sn</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">EN RETARD</span>
+</td>
+<td class="px-lg py-md text-sm font-bold">30 000 FCFA</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Retirer">
+<span class="material-symbols-outlined text-[20px]">person_remove</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-tertiary-container/20 rounded-full flex items-center justify-center text-xs font-bold text-tertiary">MN</div>
+<span class="text-sm font-medium">Moussa Ndiaye</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">G3B</td>
+<td class="px-lg py-md text-sm text-on-surface-variant">moussa.ndiaye@exemple.sn</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">À JOUR</span>
+</td>
+<td class="px-lg py-md text-sm font-bold">45 000 FCFA</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Retirer">
+<span class="material-symbols-outlined text-[20px]">person_remove</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-xs font-bold text-primary">FS</div>
+<span class="text-sm font-medium">Fatou Sarr</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">G2A</td>
+<td class="px-lg py-md text-sm text-on-surface-variant">fatou.sarr@exemple.sn</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">À JOUR</span>
+</td>
+<td class="px-lg py-md text-sm font-bold">45 000 FCFA</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Retirer">
+<span class="material-symbols-outlined text-[20px]">person_remove</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-xs font-bold text-secondary">IG</div>
+<span class="text-sm font-medium">Ibrahima Gueye</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">G1C</td>
+<td class="px-lg py-md text-sm text-on-surface-variant">ibrahima.gueye@exemple.sn</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-red-100 text-red-700 text-[10px] font-bold">EN RETARD (3 sem.)</span>
+</td>
+<td class="px-lg py-md text-sm font-bold">15 000 FCFA</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors" title="Modifier">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-error transition-colors" title="Retirer">
+<span class="material-symbols-outlined text-[20px]">person_remove</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md text-center border-t border-outline-variant/10">
+<button class="text-xs font-bold text-primary hover:underline">Charger plus d'apprenants</button>
+</div>
+</section>
+</main>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant/10 h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Trésor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-sm text-[10px]">Suivi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-sm text-[10px]">Campagnes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:w-1 after:h-1 after:bg-primary after:rounded-full after:mt-1" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-[10px]">Apprenants</span>
+</a>
+</nav>
+<a href="gerant-paiements.html" class="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-2xl">add</span>
+</a>
+</body></html>

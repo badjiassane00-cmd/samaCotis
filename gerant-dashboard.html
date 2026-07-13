@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SamaCotis - Tableau de Bord Gérant</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<style>
+        .bogolan-pattern {
+            background-color: transparent;
+            background-image: radial-gradient(var(--tw-colors-outline-variant) 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+            opacity: 0.1;
+        }
+        .soft-elevation {
+            box-shadow: 0 4px 12px 0 rgba(19, 103, 123, 0.04);
+        }
+        .btn-tactile {
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<link rel="stylesheet" href="assets/css/tailwind.css"/>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 py-lg w-64 bg-surface-container-low border-r border-outline-variant/10 z-50">
+<div class="px-lg">
+<a href="gerant-dashboard.html" class="block mb-xl">
+<h1 class="font-display text-headline-md font-bold text-primary">SamaCotis</h1>
+</a>
+<div class="flex items-center gap-md mb-xl p-md bg-surface-container-lowest rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">G</div>
+<div>
+<p class="font-label-md text-on-surface">Gestion de Classe</p>
+<p class="text-xs text-on-surface-variant">Espace Gérant</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 transition-colors duration-200" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-md">Suivi Hebdo</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-paiements.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md">Paiements</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-md">Campagnes</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-variant/20 rounded-lg mx-2 transition-colors duration-200" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md">Apprenants</span>
+</a>
+</nav>
+<div class="px-md mt-auto">
+<a href="gerant-paiements.html" class="w-full bg-primary text-on-primary font-bold py-md px-lg rounded-xl flex items-center justify-center gap-base btn-tactile hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Nouvelle Cotisation</span>
+</a>
+<div class="mt-lg pt-lg border-t border-outline-variant/10 space-y-1">
+
+<a class="flex items-center gap-md p-md text-error hover:bg-error-container/10 rounded-lg transition-colors" href="connexion.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Déconnexion</span>
+</a>
+</div>
+</div>
+</aside>
+
+<header class="fixed top-0 left-0 md:left-64 right-0 z-40 bg-background flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base">
+<h2 class="font-headline-md text-primary md:hidden">SamaCotis</h2>
+<h2 class="hidden md:block font-headline-md text-on-surface">Tableau de Bord</h2>
+<div class="flex items-center gap-md">
+<div class="relative hidden md:flex items-center bg-surface-container rounded-full px-md py-xs">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Rechercher..." type="text"/>
+</div>
+<button class="p-base hover:bg-surface-variant/10 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button class="p-base hover:bg-surface-variant/10 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</button>
+</div>
+</header>
+
+<main class="pt-24 pb-32 md:pb-lg md:ml-64 px-margin-mobile md:px-margin-desktop min-h-screen">
+
+<section class="mb-xl">
+<p class="font-body-lg text-on-surface-variant">Bienvenue, Moussa ! Voici le point sur la trésorerie.</p>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10 relative overflow-hidden group">
+<div class="bogolan-pattern absolute inset-0 pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div>
+<p class="font-label-md text-on-surface-variant mb-xs">Trésorerie Totale</p>
+<h3 class="font-display text-headline-lg text-primary">1,450,000 FCFA</h3>
+<p class="text-xs text-secondary font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            +12% par rapport au mois dernier
+                        </p>
+</div>
+<div class="bg-primary-container/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10 group">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant mb-xs">Apprenants en retard</p>
+<h3 class="font-display text-headline-lg text-error">14</h3>
+<p class="text-xs text-on-surface-variant mt-2">Délai dépassé de 3+ jours</p>
+</div>
+<div class="bg-error-container/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<button class="mt-lg text-sm font-bold text-secondary flex items-center gap-1 hover:underline">
+                    Voir la liste <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+
+<div class="bg-surface-container-lowest p-lg rounded-xl soft-elevation border border-outline-variant/10">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant mb-xs">Collectes du mois</p>
+<h3 class="font-display text-headline-lg text-secondary">85%</h3>
+<div class="w-full bg-surface-container rounded-full h-2 mt-4">
+<div class="bg-secondary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="bg-secondary-container/30 p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">240,000 FCFA restants à collecter</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-xl">
+
+<div class="lg:col-span-2 space-y-lg">
+<div class="flex items-center justify-between mb-base">
+<h4 class="font-headline-md text-on-surface">Campagnes Actives</h4>
+<span class="text-xs font-bold text-primary cursor-pointer">Voir tout</span>
+</div>
+
+<div class="bg-surface-container-lowest p-md rounded-xl soft-elevation border-t-4 border-primary">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed">cake</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Anniversaire Prof. Diop</p>
+<p class="text-xs text-on-surface-variant">Objectif: 50,000 FCFA</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">32,500 FCFA</p>
+<p class="text-[10px] uppercase font-bold text-secondary">En cours</p>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest p-md rounded-xl soft-elevation border-t-4 border-secondary">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">church</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-on-surface">Soutien Famille Fall</p>
+<p class="text-xs text-on-surface-variant">Solidarité (Décès)</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">125,000 FCFA</p>
+<p class="text-[10px] uppercase font-bold text-error">Prioritaire</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="lg:col-span-3">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="font-headline-md text-on-surface">Paiements Récents</h4>
+<div class="flex gap-xs">
+<button class="px-md py-xs rounded-full bg-surface-variant/20 text-xs font-bold text-on-surface-variant">Aujourd'hui</button>
+<button class="px-md py-xs rounded-full text-xs font-medium text-on-surface-variant">Filtrer</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl soft-elevation border border-outline-variant/10 overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant/10">
+<tr>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Apprenant</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Catégorie</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Montant</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant uppercase text-[10px]">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-xs font-bold text-primary">AM</div>
+<span class="text-sm font-medium">Awa Maiga</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">Mensuel (Mars)</td>
+<td class="px-lg py-md text-sm font-bold">5,000 FCFA</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">VALIDÉ</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-xs font-bold text-secondary">CD</div>
+<span class="text-sm font-medium">Cheikh Diop</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">Anniversaire</td>
+<td class="px-lg py-md text-sm font-bold">2,500 FCFA</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">EN ATTENTE</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-tertiary-container/20 rounded-full flex items-center justify-center text-xs font-bold text-tertiary">MN</div>
+<span class="text-sm font-medium">Moussa Ndiaye</span>
+</div>
+</td>
+<td class="px-lg py-md text-sm">Mensuel (Mars)</td>
+<td class="px-lg py-md text-sm font-bold">5,000 FCFA</td>
+<td class="px-lg py-md">
+<span class="inline-flex px-2 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">VALIDÉ</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-md text-center border-t border-outline-variant/10">
+<button class="text-xs font-bold text-primary hover:underline">Voir l'historique complet</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe bg-surface border-t border-outline-variant/10 h-16">
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:w-1 after:h-1 after:bg-primary after:rounded-full after:mt-1" href="gerant-dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Trésor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-suivi-hebdomadaire.html">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-sm text-[10px]">Suivi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-campagnes.html">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-sm text-[10px]">Campagnes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-90" href="gerant-apprenants.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-[10px]">Apprenants</span>
+</a>
+</nav>
+<a href="gerant-paiements.html" class="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-2xl">add</span>
+</a>
+</body></html>
